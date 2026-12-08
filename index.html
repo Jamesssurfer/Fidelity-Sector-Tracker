@@ -6,16 +6,17 @@
     <title>Fidelity Sector & Industry Momentum Dashboard</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        body, table, th, td, h1, h2, h3, p, span {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-        html {
-            scroll-behavior: smooth;
-        }
-        h2[id], details[id] {
-            scroll-margin-top: 4.5rem;
-        }
-    </style>
+body, table, th, td, h1, h2, h3, p, span, button, summary {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+html { scroll-behavior: smooth; }
+.panel.hidden, .subpanel.hidden { display: none; }
+.tab-btn.active { background-color: #1f2937 !important; color: #ffffff !important; }
+.subnav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.sub-btn { padding: 0.35rem 0.75rem; border-radius: 0.375rem; font-size: 0.8rem; font-weight: 500; background-color: #e5e7eb; color: #374151; }
+.sub-btn:hover { background-color: #d1d5db; }
+.sub-btn.active { background-color: #1f2937; color: #ffffff; }
+</style>
 </head>
 <body class="bg-gray-100 min-h-screen font-sans">
     <div class="max-w-full mx-auto px-4 py-8">
@@ -25,18 +26,14 @@
         <p class="text-sm text-gray-500 mt-2">Last Market Close: <b>2026-12-07</b> &nbsp;|&nbsp; Total Tracked: <b>33 Funds</b> &nbsp;|&nbsp; Source: Yahoo Finance (Adj NAV)</p>
     </header>
     
-    <nav class="sticky top-0 z-10 bg-white/95 backdrop-blur border-b border-gray-200 mb-6 -mx-4 px-4 py-2 flex gap-2 overflow-x-auto">
-        <a href="#ibd-rs" class="px-3 py-1.5 rounded text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 whitespace-nowrap">🏆 IBD RS Leaderboard</a>
-        <a href="#multi-timeframe" class="px-3 py-1.5 rounded text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 whitespace-nowrap">⏱ Multi-Timeframe</a>
-        <a href="#biggest-movers" class="px-3 py-1.5 rounded text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 whitespace-nowrap">🔥 Biggest Movers</a>
-        <a href="#missing-date" class="px-3 py-1.5 rounded text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 whitespace-nowrap">📅 Missing Date</a>
-        <a href="#master-table" class="px-3 py-1.5 rounded text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 whitespace-nowrap">📋 Master Table</a>
-    </nav>
-    
+        <nav class="sticky top-0 z-10 bg-white/95 backdrop-blur border-b border-gray-200 mb-6 -mx-4 px-4 py-2 flex gap-2 overflow-x-auto"><button type="button" class="tab-btn px-3 py-1.5 rounded text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 whitespace-nowrap" data-panel="ibd-rs">🏆 IBD RS Leaderboard</button><button type="button" class="tab-btn px-3 py-1.5 rounded text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 whitespace-nowrap" data-panel="multi-timeframe">⏱ Multi-Timeframe</button><button type="button" class="tab-btn px-3 py-1.5 rounded text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 whitespace-nowrap" data-panel="biggest-movers">🔥 Biggest Movers</button><button type="button" class="tab-btn px-3 py-1.5 rounded text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 whitespace-nowrap" data-panel="missing-date">📅 Missing Date</button><button type="button" class="tab-btn px-3 py-1.5 rounded text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 whitespace-nowrap" data-panel="master-table">📋 Master Table</button></nav>
+        
     <div class="mb-6 -mt-2 px-4 py-2 rounded-lg border text-sm font-medium" style="background-color:#F0FDF4;border-color:#86EFAC;color:#166534;">
         ✅ Data freshness normal — 0 trading session(s) behind (weekends excluded), as of 2026-12-07.
     </div>
-    <h2 id="ibd-rs" class="text-xl font-bold text-gray-900 mb-2">🏆 William O'Neil / IBD-Style Relative Strength</h2>
+    
+        <section id="ibd-rs" class="panel">
+<h2 class="text-xl font-bold text-gray-900 mb-2">🏆 William O'Neil / IBD-Style Relative Strength</h2>
 <p class="text-sm text-gray-600 mb-2">Calculated using the weighted formula: <code class="bg-gray-100 px-1 rounded">0.40 × 3M + 0.20 × 6M + 0.20 × 9M + 0.20 × 1Y</code>, percentile ranked from 1 (worst) to 99 (best).</p>
 <ul class="text-sm text-gray-600 list-disc list-inside mb-4">
 <li>🟢 <b>RS ≥ 80:</b> Market Leading Groups (Institutional Accumulation)</li>
@@ -85,10 +82,13 @@
 </div>
 </div>
 </div>
-<h2 id="multi-timeframe" class="text-xl font-bold text-gray-900 mb-2 mt-8">⏱ Multi-Timeframe Leaders & Laggards</h2>
+
+</section>
+<section id="multi-timeframe" class="panel hidden">
+<h2 class="text-xl font-bold text-gray-900 mb-2">⏱ Multi-Timeframe Leaders & Laggards</h2>
 <p class="text-sm text-gray-500 italic mb-4">1-week returns are excluded - too noisy to be meaningful for fund-level rotation. 1-Month is shown as an early-signal tripwire, not part of the weighted RS score itself.</p>
-<h3 class="text-base font-semibold text-gray-700 mb-2">📈 Past 1 Month</h3>
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+<div class="subnav"><button type="button" class="sub-btn active" data-group="mtf" data-sub="mtf-0">📈 Past 1 Month</button><button type="button" class="sub-btn" data-group="mtf" data-sub="mtf-1">📈 Past 3 Months</button><button type="button" class="sub-btn" data-group="mtf" data-sub="mtf-2">📈 Past 6 Months</button><button type="button" class="sub-btn" data-group="mtf" data-sub="mtf-3">📈 Past 1 Year</button><button type="button" class="sub-btn" data-group="mtf" data-sub="mtf-4">📈 Past 3 Years</button></div>
+<div id="mtf-0" class="subpanel" data-group="mtf"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
 <div class="bg-white rounded-lg shadow overflow-hidden"><div class="px-4 py-3 bg-emerald-700 text-white font-semibold text-sm">🟢 Top 10 Leaders</div><div class="overflow-x-auto rounded-lg border border-gray-200">
 <table class="min-w-full">
 <thead class="bg-gray-800 text-white text-xs uppercase tracking-wider">
@@ -130,9 +130,8 @@
 </div>
 </div>
 </div>
-
-<h3 class="text-base font-semibold text-gray-700 mb-2">📈 Past 3 Months</h3>
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+</div>
+<div id="mtf-1" class="subpanel hidden" data-group="mtf"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
 <div class="bg-white rounded-lg shadow overflow-hidden"><div class="px-4 py-3 bg-emerald-700 text-white font-semibold text-sm">🟢 Top 10 Leaders</div><div class="overflow-x-auto rounded-lg border border-gray-200">
 <table class="min-w-full">
 <thead class="bg-gray-800 text-white text-xs uppercase tracking-wider">
@@ -174,9 +173,8 @@
 </div>
 </div>
 </div>
-
-<h3 class="text-base font-semibold text-gray-700 mb-2">📈 Past 6 Months</h3>
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+</div>
+<div id="mtf-2" class="subpanel hidden" data-group="mtf"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
 <div class="bg-white rounded-lg shadow overflow-hidden"><div class="px-4 py-3 bg-emerald-700 text-white font-semibold text-sm">🟢 Top 10 Leaders</div><div class="overflow-x-auto rounded-lg border border-gray-200">
 <table class="min-w-full">
 <thead class="bg-gray-800 text-white text-xs uppercase tracking-wider">
@@ -218,9 +216,8 @@
 </div>
 </div>
 </div>
-
-<h3 class="text-base font-semibold text-gray-700 mb-2">📈 Past 1 Year</h3>
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+</div>
+<div id="mtf-3" class="subpanel hidden" data-group="mtf"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
 <div class="bg-white rounded-lg shadow overflow-hidden"><div class="px-4 py-3 bg-emerald-700 text-white font-semibold text-sm">🟢 Top 10 Leaders</div><div class="overflow-x-auto rounded-lg border border-gray-200">
 <table class="min-w-full">
 <thead class="bg-gray-800 text-white text-xs uppercase tracking-wider">
@@ -262,9 +259,8 @@
 </div>
 </div>
 </div>
-
-<h3 class="text-base font-semibold text-gray-700 mb-2">📈 Past 3 Years</h3>
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+</div>
+<div id="mtf-4" class="subpanel hidden" data-group="mtf"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
 <div class="bg-white rounded-lg shadow overflow-hidden"><div class="px-4 py-3 bg-emerald-700 text-white font-semibold text-sm">🟢 Top 10 Leaders</div><div class="overflow-x-auto rounded-lg border border-gray-200">
 <table class="min-w-full">
 <thead class="bg-gray-800 text-white text-xs uppercase tracking-wider">
@@ -306,10 +302,13 @@
 </div>
 </div>
 </div>
-<h2 id="biggest-movers" class="text-xl font-bold text-gray-900 mb-2 mt-8">🔥 Biggest Movers — RS-Rank Acceleration</h2>
+</div>
+</section>
+<section id="biggest-movers" class="panel hidden">
+<h2 class="text-xl font-bold text-gray-900 mb-2">🔥 Biggest Movers — RS-Rank Acceleration</h2>
 <p class="text-sm text-gray-500 italic mb-4">Re-ranks the full universe as it stood N periods ago and diffs each fund's RS rating against today - surfaces funds climbing or falling the leaderboard right now, distinct from the static "current leaders" tables above.</p>
-<h3 class="text-base font-semibold text-gray-700 mb-2">⏳ 2 Weeks</h3>
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+<div class="subnav"><button type="button" class="sub-btn active" data-group="movers" data-sub="movers-0">⏳ 2 Weeks</button><button type="button" class="sub-btn" data-group="movers" data-sub="movers-1">⏳ 1 Month</button><button type="button" class="sub-btn" data-group="movers" data-sub="movers-2">⏳ 3 Months</button><button type="button" class="sub-btn" data-group="movers" data-sub="movers-3">⏳ 6 Months</button></div>
+<div id="movers-0" class="subpanel" data-group="movers"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
 <div class="bg-white rounded-lg shadow overflow-hidden"><div class="px-4 py-3 bg-emerald-700 text-white font-semibold text-sm">🟢 Fastest RS Gainers</div><div class="overflow-x-auto rounded-lg border border-gray-200">
 <table class="min-w-full">
 <thead class="bg-gray-800 text-white text-xs uppercase tracking-wider">
@@ -351,9 +350,8 @@
 </div>
 </div>
 </div>
-
-<h3 class="text-base font-semibold text-gray-700 mb-2">⏳ 1 Month</h3>
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+</div>
+<div id="movers-1" class="subpanel hidden" data-group="movers"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
 <div class="bg-white rounded-lg shadow overflow-hidden"><div class="px-4 py-3 bg-emerald-700 text-white font-semibold text-sm">🟢 Fastest RS Gainers</div><div class="overflow-x-auto rounded-lg border border-gray-200">
 <table class="min-w-full">
 <thead class="bg-gray-800 text-white text-xs uppercase tracking-wider">
@@ -395,9 +393,8 @@
 </div>
 </div>
 </div>
-
-<h3 class="text-base font-semibold text-gray-700 mb-2">⏳ 3 Months</h3>
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+</div>
+<div id="movers-2" class="subpanel hidden" data-group="movers"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
 <div class="bg-white rounded-lg shadow overflow-hidden"><div class="px-4 py-3 bg-emerald-700 text-white font-semibold text-sm">🟢 Fastest RS Gainers</div><div class="overflow-x-auto rounded-lg border border-gray-200">
 <table class="min-w-full">
 <thead class="bg-gray-800 text-white text-xs uppercase tracking-wider">
@@ -439,9 +436,8 @@
 </div>
 </div>
 </div>
-
-<h3 class="text-base font-semibold text-gray-700 mb-2">⏳ 6 Months</h3>
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+</div>
+<div id="movers-3" class="subpanel hidden" data-group="movers"><div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
 <div class="bg-white rounded-lg shadow overflow-hidden"><div class="px-4 py-3 bg-emerald-700 text-white font-semibold text-sm">🟢 Fastest RS Gainers</div><div class="overflow-x-auto rounded-lg border border-gray-200">
 <table class="min-w-full">
 <thead class="bg-gray-800 text-white text-xs uppercase tracking-wider">
@@ -483,12 +479,16 @@
 </div>
 </div>
 </div>
-<h2 id="missing-date" class="text-xl font-bold text-gray-900 mb-2 mt-8">📅 Missing Date — Isolated Gaps in the Last 20 Trading Days</h2>
+</div>
+</section>
+<section id="missing-date" class="panel hidden">
+<h2 class="text-xl font-bold text-gray-900 mb-2">📅 Missing Date — Isolated Gaps in the Last 20 Trading Days</h2>
 <p class="text-sm text-gray-500 italic mb-4">Dates within the last 20 trading sessions where a fund has no NAV despite trading normally before and after. A date affecting 30% or more of eligible funds at once is reported as a single market-wide line rather than repeated per fund. This does not affect RS rankings - return calculations already step over a single missing day using the nearest available price.</p>
 <div class="px-4 py-3 rounded-lg border text-sm" style="background-color:#F0FDF4;border-color:#86EFAC;color:#166534;">✅ No data gaps found in the last 20 trading days.</div>
-    <details id="master-table" class="mt-8 bg-white rounded-lg shadow overflow-hidden">
-        <summary class="px-4 py-3 bg-gray-800 text-white font-semibold text-sm cursor-pointer select-none">📋 Complete Master Table — click to expand (all 33 funds)</summary>
-        <div class="p-4"><div class="overflow-x-auto rounded-lg border border-gray-200">
+</section>
+<section id="master-table" class="panel hidden">
+<h2 class="text-xl font-bold text-gray-900 mb-2">📋 Complete Master Table — all 33 funds</h2>
+<div class="overflow-x-auto rounded-lg border border-gray-200">
 <table class="min-w-full">
 <thead class="bg-gray-800 text-white text-xs uppercase tracking-wider">
 <tr><th class="px-4 py-2 text-center">Rank</th><th class="px-4 py-2 text-center">RS</th><th class="px-4 py-2 text-center">Ticker</th><th class="px-4 py-2 text-left">Fund Name</th><th class="px-4 py-2 text-left">Sector</th><th class="px-4 py-2 text-right">NAV</th><th class="px-4 py-2 text-right">1M</th><th class="px-4 py-2 text-right">3M</th><th class="px-4 py-2 text-right">6M</th><th class="px-4 py-2 text-right">1Y</th><th class="px-4 py-2 text-right">3Y</th></tr>
@@ -530,9 +530,41 @@
 </tbody>
 </table>
 </div>
-</div>
-    </details>
-    
+
+</section>
     </div>
+    <script>
+(function () {
+  var panels = document.querySelectorAll('.panel');
+  var ids = Array.prototype.map.call(panels, function (p) { return p.id; });
+
+  function showPanel(id, updateHash) {
+    panels.forEach(function (p) { p.classList.toggle('hidden', p.id !== id); });
+    document.querySelectorAll('.tab-btn').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.panel === id);
+    });
+    if (updateHash) { history.replaceState(null, '', '#' + id); }
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(function (b) {
+    b.addEventListener('click', function () { showPanel(b.dataset.panel, true); });
+  });
+
+  document.querySelectorAll('.sub-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var g = b.dataset.group;
+      document.querySelectorAll('.subpanel[data-group="' + g + '"]').forEach(function (p) {
+        p.classList.toggle('hidden', p.id !== b.dataset.sub);
+      });
+      document.querySelectorAll('.sub-btn[data-group="' + g + '"]').forEach(function (x) {
+        x.classList.toggle('active', x === b);
+      });
+    });
+  });
+
+  var start = location.hash ? location.hash.substring(1) : '';
+  showPanel(ids.indexOf(start) >= 0 ? start : ids[0], false);
+})();
+</script>
 </body>
 </html>
